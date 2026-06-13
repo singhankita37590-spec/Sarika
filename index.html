@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sarika ✨</title>
+    <!-- स्पेशल प्रीमियम नोट फॉन्ट -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* तुम्हारा पुराना पसंदीदा बेस्ट फ्रेंड थीम बेस */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fcebef;
+            background-image: radial-gradient(#f7cad5 25%, transparent 25%);
+            background-size: 24px 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        /* 1. प्रो-डिजाइनर लुक सिक्योरिटी गेटवे */
+        .gate-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 45px 25px;
+            text-align: center;
+            max-width: 410px;
+            width: 100%;
+            box-shadow: 0 20px 45px rgba(177, 91, 119, 0.2), inset 0 0 15px rgba(232, 167, 187, 0.2);
+            border: 2px solid #e8a7bb;
+            transition: all 0.3s ease;
+        }
+
+        .gate-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        h2, h3 {
+            color: #b15b77;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        p.hint-text {
+            color: #5d4048;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .passcode-input {
+            width: 100%;
+            padding: 14px 22px;
+            font-size: 1rem;
+            border: 2px solid #e8a7bb;
+            border-radius: 50px;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #fffcfd;
+            box-shadow: 0 4px 10px rgba(177, 91, 119, 0.05);
+        }
+
+        .passcode-input:focus {
+            border-color: #b15b77;
+            box-shadow: 0 0 15px rgba(177, 91, 119, 0.3);
+            background: #ffffff;
+        }
+
+        .error-message {
+            color: #e63946;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-height: 22px;
+            margin-top: 8px;
+        }
+
+        button.primary-btn {
+            background: linear-gradient(135deg, #b15b77, #96475e);
+            color: white;
+            border: none;
+            padding: 14px 38px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 15px rgba(177, 91, 119, 0.35);
+        }
+
+        button.primary-btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(177, 91, 119, 0.45);
+        }
+
+        /* 2. स्वीट मिडवे पॉप-अप */
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(177, 91, 119, 0.55);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            padding: 20px; display: none;
+        }
+
+        .popup-overlay.show { display: flex !important; }
+
+        .flirty-card {
+            background: #fffdfa;
+            border-radius: 28px;
+            padding: 45px 25px;
+            text-align: center;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            border: 3px solid #b15b77;
+        }
+
+        .flirty-text {
+            font-size: 1.45rem; color: #b15b77;
+            margin: 25px 0; font-weight: bold; line-height: 1.4;
+        }
+
+        /* 3. मेन वेबसाइट हब (वही पुराना क्लासिक स्टाइल) */
+        .main-container {
+            width: 100%;
+            max-width: 470px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 45px rgba(177, 91, 119, 0.15);
+            overflow: hidden;
+            display: none;
+            border: 3px solid #b15b77;
+        }
+
+        .window-header {
+            background: linear-gradient(135deg, #e8a7bb, #f7cad5);
+            height: 42px;
+            display: flex; align-items: center; padding: 0 18px;
+            border-bottom: 2px solid #b15b77;
+        }
+
+        .dot { width: 11px; height: 11px; border-radius: 50%; background-color: #ff605c; }
+
+        .window-content {
+            padding: 25px 18px;
+            background: #fff0f5;
+            text-align: center;
+        }
+
+        .paper-frame {
+            background: white;
+            border: 2px dashed #e8a7bb;
+            border-radius: 20px;
+            padding: 25px 18px;
+        }
+
+        /* 100% वर्किंग ऑटो-एनिमेटेड स्लाइडर */
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            height: 330px;
+            margin: 20px auto;
+            background: white;
+            padding: 12px 12px 45px 12px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+            border: 1px solid #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .slide-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #fdfdfd;
+        }
+
+        .sarika-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sarika-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .sarika-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid-caption {
+            position: absolute;
+            bottom: 12px;
+            left: 0; width: 100%;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #5d4048;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* नया प्रीमियम फॉन्ट नोट बॉक्स */
+        .letter-text {
+            text-align: left;
+            font-family: 'Playfair Display', serif; /* विंटेज प्रीमियम फॉन्ट */
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #4a2c35;
+            white-space: pre-line;
+            margin-top: 22px;
+            background: #fffdfd;
+            padding: 20px;
+            border-radius: 14px;
+            border-left: 4px solid #b15b77;
+            box-shadow: inset 0 0 10px rgba(232, 167, 187, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: IMPROVED SECURITY GATE -->
+    <div class="gate-card" id="verification-gate">
+        <span class="gate-icon">🔐</span>
+        <h2>Bestie Verification</h2>
+        <p class="hint-text">Enter the secret passcode to unlock Sarika's space.</p>
+        
+        <div style="margin-bottom: 15px;">
+            <input type="text" id="pass-input" class="passcode-input" placeholder="Hint: सारिका इज..." autocomplete="off">
+            <div class="error-message" id="error-display"></div>
+        </div>
+
+        <button class="primary-btn" type="button" onclick="checkPasscode()">Unlock Space ➔</button>
+    </div>
+
+    <!-- STAGE 2: MIDWAY POPUP -->
+    <div class="popup-overlay" id="midway-popup">
+        <div class="flirty-card">
+            <span style="font-size: 50px;">✨🙈✨</span>
+            <div class="flirty-text">
+                Oops! We unlocked this for you just because you are so sweet.
+            </div>
+            <button class="primary-btn" type="button" onclick="loadMainSanctuary()">Enter Sanctuary 🌸</button>
+        </div>
+    </div>
+
+    <!-- STAGE 3: MAIN HUB WITH SLIDER -->
+    <div class="main-container" id="main-website">
+        <div class="window-header">
+            <div class="dot"></div>
+            <span style="color:#b15b77; font-size:0.85rem; margin-left:8px; font-weight:600;">sarika_corner.exe</span>
+        </div>
+
+        <div class="window-content">
+            <div class="paper-frame">
+                <h3>Welcome, Sarika! ✨</h3>
+                
+                <!-- 8 Photos Polaroid Auto Slider -->
+                <div class="slider-wrapper">
+                    <div class="slide-container">
+                        <div class="sarika-slide active"><img src="./sarika1.jpg" alt="Sarika 1"></div>
+                        <div class="sarika-slide"><img src="./sarika2.jpg" alt="Sarika 2"></div>
+                        <div class="sarika-slide"><img src="./sarika3.jpg" alt="Sarika 3"></div>
+                        <div class="sarika-slide"><img src="./sarika4.jpg" alt="Sarika 4"></div>
+                        <div class="sarika-slide"><img src="./sarika5.jpg" alt="Sarika 5"></div>
+                        <div class="sarika-slide"><img src="./sarika6.jpg" alt="Sarika 6"></div>
+                        <div class="sarika-slide"><img src="./sarika7.jpg" alt="Sarika 7"></div>
+                        <div class="sarika-slide"><img src="./sarika8.jpg" alt="Sarika 8"></div>
+                    </div>
+                    <div class="polaroid-caption">Our Bestie Moments ⭐</div>
+                </div>
+
+                <!-- Premium Note Option -->
+                <div class="letter-text">
+                    <i>Hey Sarika,
+
+                    Even though we met just a few weeks ago, I can already tell how wonderfully special and bright your presence is! 
+
+                    Meeting you has been a beautiful highlight, and I'm so glad we connected. True connections are rare, and I truly value this awesome new chapter of friendship starting with you. 
+
+                    Thank you for bringing your awesome positive vibes into my world. Here’s to many more conversations, shared laughs, and countless unforgettable memories ahead!
+
+                    Your Bestie ✨</i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password Logic Engine
+        function checkPasscode() {
+            var input = document.getElementById('pass-input');
+            var error = document.getElementById('error-display');
+            
+            var normalized = input.value.trim().toLowerCase().replace(/\s+/g, '');
+            var matchingHindi = "सारिकाइजवंडरफुल".replace(/\s+/g, '');
+            var matchingEnglish = "sarikaiswonderful".replace(/\s+/g, '');
+
+            if (normalized === matchingHindi || normalized === matchingEnglish) {
+                error.innerText = "";
+                document.getElementById('verification-gate').style.display = 'none';
+                document.getElementById('midway-popup').classList.add('show');
+            } else {
+                error.innerText = "❌ Incorrect Passcode! Try again.";
+            }
+        }
+
+        function loadMainSanctuary() {
+            document.getElementById('midway-popup').classList.remove('show');
+            document.getElementById('main-website').style.display = 'block';
+            startAutoSlider(); // जैसे ही साइट खुलेगी, स्लाइडर चालू हो जाएगा
+        }
+
+        // 100% Guaranteed Auto Slider Logic
+        function startAutoSlider() {
+            var slides = document.querySelectorAll('.sarika-slide');
+            var currentSlide = 0;
+            
+            setInterval(function() {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 3000); // हर 3 सेकंड में फोटो ऑटोमैटिक चेंज होगी
+        }
+
+        // Attach Enter Key Support
+        document.getElementById('pass-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') { checkPasscode(); }
+        });
+    </script>
+</body>
+</html>
